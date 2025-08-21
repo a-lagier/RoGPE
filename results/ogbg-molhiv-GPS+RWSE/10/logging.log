@@ -1,0 +1,12 @@
+[*] Run ID 10: seed=10, split_index=0
+    Starting now: 2025-07-19 09:40:34.391938
+[*] Loaded dataset 'ogbg-molhiv' from 'OGB':
+  Data(edge_index=[2, 2259376], edge_attr=[2259376, 3], x=[1049163, 9], y=[41127, 1], num_nodes=1049163)
+  undirected: True
+  num graphs: 41127
+  avg num_nodes/graph: 25
+  num node features: 9
+  num edge features: 3
+  num tasks: 1
+  num classes: 2
+Parsed RWSE PE kernel times / steps: [1]

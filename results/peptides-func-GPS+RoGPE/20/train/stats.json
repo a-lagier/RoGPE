@@ -1,0 +1,14 @@
+{"epoch": 0, "time_epoch": 227.99757, "eta": 45371.51701, "eta_hours": 12.6032, "loss": 0.62196165, "lr": 0.0003, "params": 492154, "time_iter": 2.68232, "accuracy": 0.65588, "auc": 0.60862, "ap": 0.23127}
+{"epoch": 1, "time_epoch": 234.07142, "eta": 45744.82989, "eta_hours": 12.7069, "loss": 0.54092405, "lr": 0.00029998, "params": 492154, "time_iter": 2.75378, "accuracy": 0.73463, "auc": 0.66412, "ap": 0.30004}
+{"epoch": 2, "time_epoch": 217.89027, "eta": 44650.65768, "eta_hours": 12.40296, "loss": 0.45812171, "lr": 0.00029993, "params": 492154, "time_iter": 2.56341, "accuracy": 0.81654, "auc": 0.69729, "ap": 0.33415}
+{"epoch": 3, "time_epoch": 215.36231, "eta": 43870.75645, "eta_hours": 12.18632, "loss": 0.37048627, "lr": 0.00029983, "params": 492154, "time_iter": 2.53367, "accuracy": 0.88262, "auc": 0.73817, "ap": 0.36321}
+{"epoch": 4, "time_epoch": 210.70859, "eta": 43135.17572, "eta_hours": 11.98199, "loss": 0.31401454, "lr": 0.0002997, "params": 492154, "time_iter": 2.47892, "accuracy": 0.89297, "auc": 0.77408, "ap": 0.40116}
+{"epoch": 5, "time_epoch": 207.19983, "eta": 42461.10253, "eta_hours": 11.79475, "loss": 0.28717375, "lr": 0.00029954, "params": 492154, "time_iter": 2.43765, "accuracy": 0.89399, "auc": 0.79654, "ap": 0.42675}
+{"epoch": 6, "time_epoch": 219.23226, "eta": 42252.17298, "eta_hours": 11.73671, "loss": 0.27299635, "lr": 0.00029933, "params": 492154, "time_iter": 2.5792, "accuracy": 0.8958, "auc": 0.81219, "ap": 0.44689}
+{"epoch": 7, "time_epoch": 207.53229, "eta": 41759.86864, "eta_hours": 11.59996, "loss": 0.26435924, "lr": 0.00029909, "params": 492154, "time_iter": 2.44156, "accuracy": 0.89721, "auc": 0.82187, "ap": 0.45594}
+{"epoch": 8, "time_epoch": 209.41935, "eta": 41370.89439, "eta_hours": 11.49192, "loss": 0.25863495, "lr": 0.00029882, "params": 492154, "time_iter": 2.46376, "accuracy": 0.89847, "auc": 0.82888, "ap": 0.46832}
+{"epoch": 9, "time_epoch": 208.27144, "eta": 40996.02085, "eta_hours": 11.38778, "loss": 0.25526454, "lr": 0.0002985, "params": 492154, "time_iter": 2.45025, "accuracy": 0.89975, "auc": 0.8319, "ap": 0.47131}
+{"epoch": 10, "time_epoch": 235.47449, "eta": 41118.83659, "eta_hours": 11.4219, "loss": 0.250327, "lr": 0.00029815, "params": 492154, "time_iter": 2.77029, "accuracy": 0.90102, "auc": 0.83746, "ap": 0.47933}
+{"epoch": 11, "time_epoch": 220.78591, "eta": 40951.81612, "eta_hours": 11.3755, "loss": 0.24561468, "lr": 0.00029777, "params": 492154, "time_iter": 2.59748, "accuracy": 0.90372, "auc": 0.84283, "ap": 0.48931}
+{"epoch": 12, "time_epoch": 221.70695, "eta": 40789.7729, "eta_hours": 11.33049, "loss": 0.24245717, "lr": 0.00029734, "params": 492154, "time_iter": 2.60832, "accuracy": 0.90418, "auc": 0.84448, "ap": 0.49656}
+{"epoch": 13, "time_epoch": 206.22851, "eta": 40413.56407, "eta_hours": 11.22599, "loss": 0.23871372, "lr": 0.00029688, "params": 492154, "time_iter": 2.42622, "accuracy": 0.90616, "auc": 0.84962, "ap": 0.49994}

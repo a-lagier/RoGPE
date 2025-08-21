@@ -1,0 +1,739 @@
+[*] Run ID 10: seed=10, split_index=0
+    Starting now: 2025-07-29 17:24:21.311926
+[*] Loaded dataset 'ogbg-molhiv' from 'OGB':
+  Data(edge_index=[2, 2259376], edge_attr=[2259376, 3], x=[1049163, 9], y=[41127, 1], num_nodes=1049163)
+  undirected: True
+  num graphs: 41127
+  avg num_nodes/graph: 25
+  num node features: 9
+  num edge features: 3
+  num tasks: 1
+  num classes: 2
+Parsed RWSE PE kernel times / steps: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+Precomputing Positional Encoding statistics: ['RWSE', 'RoGPE'] for all graphs...
+  ...estimated to be undirected: True
+Done! Took 00:06:19.71
+GraphGymModule(
+  (model): GPSModel(
+    (encoder): FeatureEncoder(
+      (node_encoder): Concat3NodeEncoder(
+        (encoder1): AtomEncoder(
+          (atom_embedding_list): ModuleList(
+            (0): Embedding(119, 48)
+            (1): Embedding(5, 48)
+            (2-3): 2 x Embedding(12, 48)
+            (4): Embedding(10, 48)
+            (5-6): 2 x Embedding(6, 48)
+            (7-8): 2 x Embedding(2, 48)
+          )
+        )
+        (encoder2): RWSENodeEncoder(
+          (raw_norm): BatchNorm1d(16, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (pe_encoder): Linear(in_features=16, out_features=16, bias=True)
+        )
+        (encoder3): RoGPENodeEncoderIdentity(),AngleNetwork(
+          (fc): MultiMLP(
+            (models): ModuleList(
+              (0-4): 5 x MLP(
+                (layers): ModuleList(
+                  (0): MLPLayer(
+                    (fc): Linear(in_features=16, out_features=32, bias=True)
+                    (bn): BatchNorm1d(32, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                    (activation): ReLU()
+                    (dropout): Dropout(p=0.25, inplace=False)
+                  )
+                  (1): MLPLayer(
+                    (fc): Linear(in_features=32, out_features=32, bias=True)
+                    (bn): BatchNorm1d(32, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                    (activation): ReLU()
+                    (dropout): Dropout(p=0.25, inplace=False)
+                  )
+                )
+                (fc): Linear(in_features=32, out_features=32, bias=True)
+                (dropout): Dropout(p=0.25, inplace=False)
+              )
+            )
+          )
+          (final_activation): Tanh()
+        ), AngleNetwork(
+          (fc): MultiMLP(
+            (models): ModuleList(
+              (0-4): 5 x MLP(
+                (layers): ModuleList(
+                  (0): MLPLayer(
+                    (fc): Linear(in_features=16, out_features=32, bias=True)
+                    (bn): BatchNorm1d(32, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                    (activation): ReLU()
+                    (dropout): Dropout(p=0.25, inplace=False)
+                  )
+                  (1): MLPLayer(
+                    (fc): Linear(in_features=32, out_features=32, bias=True)
+                    (bn): BatchNorm1d(32, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                    (activation): ReLU()
+                    (dropout): Dropout(p=0.25, inplace=False)
+                  )
+                )
+                (fc): Linear(in_features=32, out_features=32, bias=True)
+                (dropout): Dropout(p=0.25, inplace=False)
+              )
+            )
+          )
+          (final_activation): Tanh()
+        )
+      )
+      (edge_encoder): BondEncoder(
+        (bond_embedding_list): ModuleList(
+          (0): Embedding(5, 64)
+          (1): Embedding(6, 64)
+          (2): Embedding(2, 64)
+        )
+      )
+    )
+    (layers): Sequential(
+      (0): GPSLayer(
+        summary: dim_h=64, local_gnn_type=CustomGatedGCN, global_model_type=RotationTransformer, heads=4
+        (local_model): GatedGCNLayer()
+        (self_attn): MultiHeadSparseRotationAttention(
+          (dropout): Dropout(p=0.5, inplace=False)
+          (Q): Linear(in_features=64, out_features=64, bias=True)
+          (K): Linear(in_features=64, out_features=64, bias=True)
+          (V): Linear(in_features=64, out_features=64, bias=True)
+        )
+        (norm1_local): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (norm1_attn): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (dropout_local): Dropout(p=0.05, inplace=False)
+        (dropout_attn): Dropout(p=0.05, inplace=False)
+        (ff_linear1): Linear(in_features=64, out_features=128, bias=True)
+        (ff_linear2): Linear(in_features=128, out_features=64, bias=True)
+        (act_fn_ff): ReLU()
+        (norm2): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (ff_dropout1): Dropout(p=0.05, inplace=False)
+        (ff_dropout2): Dropout(p=0.05, inplace=False)
+      )
+      (1): GPSLayer(
+        summary: dim_h=64, local_gnn_type=CustomGatedGCN, global_model_type=RotationTransformer, heads=4
+        (local_model): GatedGCNLayer()
+        (self_attn): MultiHeadSparseRotationAttention(
+          (dropout): Dropout(p=0.5, inplace=False)
+          (Q): Linear(in_features=64, out_features=64, bias=True)
+          (K): Linear(in_features=64, out_features=64, bias=True)
+          (V): Linear(in_features=64, out_features=64, bias=True)
+        )
+        (norm1_local): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (norm1_attn): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (dropout_local): Dropout(p=0.05, inplace=False)
+        (dropout_attn): Dropout(p=0.05, inplace=False)
+        (ff_linear1): Linear(in_features=64, out_features=128, bias=True)
+        (ff_linear2): Linear(in_features=128, out_features=64, bias=True)
+        (act_fn_ff): ReLU()
+        (norm2): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (ff_dropout1): Dropout(p=0.05, inplace=False)
+        (ff_dropout2): Dropout(p=0.05, inplace=False)
+      )
+      (2): GPSLayer(
+        summary: dim_h=64, local_gnn_type=CustomGatedGCN, global_model_type=RotationTransformer, heads=4
+        (local_model): GatedGCNLayer()
+        (self_attn): MultiHeadSparseRotationAttention(
+          (dropout): Dropout(p=0.5, inplace=False)
+          (Q): Linear(in_features=64, out_features=64, bias=True)
+          (K): Linear(in_features=64, out_features=64, bias=True)
+          (V): Linear(in_features=64, out_features=64, bias=True)
+        )
+        (norm1_local): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (norm1_attn): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (dropout_local): Dropout(p=0.05, inplace=False)
+        (dropout_attn): Dropout(p=0.05, inplace=False)
+        (ff_linear1): Linear(in_features=64, out_features=128, bias=True)
+        (ff_linear2): Linear(in_features=128, out_features=64, bias=True)
+        (act_fn_ff): ReLU()
+        (norm2): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (ff_dropout1): Dropout(p=0.05, inplace=False)
+        (ff_dropout2): Dropout(p=0.05, inplace=False)
+      )
+      (3): GPSLayer(
+        summary: dim_h=64, local_gnn_type=CustomGatedGCN, global_model_type=RotationTransformer, heads=4
+        (local_model): GatedGCNLayer()
+        (self_attn): MultiHeadSparseRotationAttention(
+          (dropout): Dropout(p=0.5, inplace=False)
+          (Q): Linear(in_features=64, out_features=64, bias=True)
+          (K): Linear(in_features=64, out_features=64, bias=True)
+          (V): Linear(in_features=64, out_features=64, bias=True)
+        )
+        (norm1_local): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (norm1_attn): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (dropout_local): Dropout(p=0.05, inplace=False)
+        (dropout_attn): Dropout(p=0.05, inplace=False)
+        (ff_linear1): Linear(in_features=64, out_features=128, bias=True)
+        (ff_linear2): Linear(in_features=128, out_features=64, bias=True)
+        (act_fn_ff): ReLU()
+        (norm2): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (ff_dropout1): Dropout(p=0.05, inplace=False)
+        (ff_dropout2): Dropout(p=0.05, inplace=False)
+      )
+      (4): GPSLayer(
+        summary: dim_h=64, local_gnn_type=CustomGatedGCN, global_model_type=RotationTransformer, heads=4
+        (local_model): GatedGCNLayer()
+        (self_attn): MultiHeadSparseRotationAttention(
+          (dropout): Dropout(p=0.5, inplace=False)
+          (Q): Linear(in_features=64, out_features=64, bias=True)
+          (K): Linear(in_features=64, out_features=64, bias=True)
+          (V): Linear(in_features=64, out_features=64, bias=True)
+        )
+        (norm1_local): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (norm1_attn): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (dropout_local): Dropout(p=0.05, inplace=False)
+        (dropout_attn): Dropout(p=0.05, inplace=False)
+        (ff_linear1): Linear(in_features=64, out_features=128, bias=True)
+        (ff_linear2): Linear(in_features=128, out_features=64, bias=True)
+        (act_fn_ff): ReLU()
+        (norm2): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (ff_dropout1): Dropout(p=0.05, inplace=False)
+        (ff_dropout2): Dropout(p=0.05, inplace=False)
+      )
+      (5): GPSLayer(
+        summary: dim_h=64, local_gnn_type=CustomGatedGCN, global_model_type=RotationTransformer, heads=4
+        (local_model): GatedGCNLayer()
+        (self_attn): MultiHeadSparseRotationAttention(
+          (dropout): Dropout(p=0.5, inplace=False)
+          (Q): Linear(in_features=64, out_features=64, bias=True)
+          (K): Linear(in_features=64, out_features=64, bias=True)
+          (V): Linear(in_features=64, out_features=64, bias=True)
+        )
+        (norm1_local): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (norm1_attn): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (dropout_local): Dropout(p=0.05, inplace=False)
+        (dropout_attn): Dropout(p=0.05, inplace=False)
+        (ff_linear1): Linear(in_features=64, out_features=128, bias=True)
+        (ff_linear2): Linear(in_features=128, out_features=64, bias=True)
+        (act_fn_ff): ReLU()
+        (norm2): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (ff_dropout1): Dropout(p=0.05, inplace=False)
+        (ff_dropout2): Dropout(p=0.05, inplace=False)
+      )
+      (6): GPSLayer(
+        summary: dim_h=64, local_gnn_type=CustomGatedGCN, global_model_type=RotationTransformer, heads=4
+        (local_model): GatedGCNLayer()
+        (self_attn): MultiHeadSparseRotationAttention(
+          (dropout): Dropout(p=0.5, inplace=False)
+          (Q): Linear(in_features=64, out_features=64, bias=True)
+          (K): Linear(in_features=64, out_features=64, bias=True)
+          (V): Linear(in_features=64, out_features=64, bias=True)
+        )
+        (norm1_local): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (norm1_attn): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (dropout_local): Dropout(p=0.05, inplace=False)
+        (dropout_attn): Dropout(p=0.05, inplace=False)
+        (ff_linear1): Linear(in_features=64, out_features=128, bias=True)
+        (ff_linear2): Linear(in_features=128, out_features=64, bias=True)
+        (act_fn_ff): ReLU()
+        (norm2): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (ff_dropout1): Dropout(p=0.05, inplace=False)
+        (ff_dropout2): Dropout(p=0.05, inplace=False)
+      )
+      (7): GPSLayer(
+        summary: dim_h=64, local_gnn_type=CustomGatedGCN, global_model_type=RotationTransformer, heads=4
+        (local_model): GatedGCNLayer()
+        (self_attn): MultiHeadSparseRotationAttention(
+          (dropout): Dropout(p=0.5, inplace=False)
+          (Q): Linear(in_features=64, out_features=64, bias=True)
+          (K): Linear(in_features=64, out_features=64, bias=True)
+          (V): Linear(in_features=64, out_features=64, bias=True)
+        )
+        (norm1_local): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (norm1_attn): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (dropout_local): Dropout(p=0.05, inplace=False)
+        (dropout_attn): Dropout(p=0.05, inplace=False)
+        (ff_linear1): Linear(in_features=64, out_features=128, bias=True)
+        (ff_linear2): Linear(in_features=128, out_features=64, bias=True)
+        (act_fn_ff): ReLU()
+        (norm2): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (ff_dropout1): Dropout(p=0.05, inplace=False)
+        (ff_dropout2): Dropout(p=0.05, inplace=False)
+      )
+      (8): GPSLayer(
+        summary: dim_h=64, local_gnn_type=CustomGatedGCN, global_model_type=RotationTransformer, heads=4
+        (local_model): GatedGCNLayer()
+        (self_attn): MultiHeadSparseRotationAttention(
+          (dropout): Dropout(p=0.5, inplace=False)
+          (Q): Linear(in_features=64, out_features=64, bias=True)
+          (K): Linear(in_features=64, out_features=64, bias=True)
+          (V): Linear(in_features=64, out_features=64, bias=True)
+        )
+        (norm1_local): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (norm1_attn): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (dropout_local): Dropout(p=0.05, inplace=False)
+        (dropout_attn): Dropout(p=0.05, inplace=False)
+        (ff_linear1): Linear(in_features=64, out_features=128, bias=True)
+        (ff_linear2): Linear(in_features=128, out_features=64, bias=True)
+        (act_fn_ff): ReLU()
+        (norm2): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (ff_dropout1): Dropout(p=0.05, inplace=False)
+        (ff_dropout2): Dropout(p=0.05, inplace=False)
+      )
+      (9): GPSLayer(
+        summary: dim_h=64, local_gnn_type=CustomGatedGCN, global_model_type=RotationTransformer, heads=4
+        (local_model): GatedGCNLayer()
+        (self_attn): MultiHeadSparseRotationAttention(
+          (dropout): Dropout(p=0.5, inplace=False)
+          (Q): Linear(in_features=64, out_features=64, bias=True)
+          (K): Linear(in_features=64, out_features=64, bias=True)
+          (V): Linear(in_features=64, out_features=64, bias=True)
+        )
+        (norm1_local): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (norm1_attn): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (dropout_local): Dropout(p=0.05, inplace=False)
+        (dropout_attn): Dropout(p=0.05, inplace=False)
+        (ff_linear1): Linear(in_features=64, out_features=128, bias=True)
+        (ff_linear2): Linear(in_features=128, out_features=64, bias=True)
+        (act_fn_ff): ReLU()
+        (norm2): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (ff_dropout1): Dropout(p=0.05, inplace=False)
+        (ff_dropout2): Dropout(p=0.05, inplace=False)
+      )
+    )
+    (post_mp): SANGraphHead(
+      (FC_layers): ModuleList(
+        (0): Linear(in_features=64, out_features=32, bias=True)
+        (1): Linear(in_features=32, out_features=16, bias=True)
+        (2): Linear(in_features=16, out_features=1, bias=True)
+      )
+      (activation): ReLU()
+    )
+  )
+)
+accelerator: cpu
+benchmark: False
+bn:
+  eps: 1e-05
+  mom: 0.1
+cfg_dest: config.yaml
+custom_metrics: []
+dataset:
+  cache_load: False
+  cache_save: False
+  dir: ./datasets/
+  edge_dim: 128
+  edge_encoder: True
+  edge_encoder_bn: False
+  edge_encoder_name: Bond
+  edge_encoder_num_types: 0
+  edge_message_ratio: 0.8
+  edge_negative_sampling_ratio: 1.0
+  edge_train_mode: all
+  encoder: True
+  encoder_bn: True
+  encoder_dim: 128
+  encoder_name: db
+  format: OGB
+  infer_link_label: None
+  label_column: none
+  label_table: none
+  location: local
+  name: ogbg-molhiv
+  node_encoder: True
+  node_encoder_bn: False
+  node_encoder_name: Atom+RWSE+RoGPE
+  node_encoder_num_types: 0
+  remove_feature: False
+  resample_disjoint: False
+  resample_negative: False
+  shuffle_split: True
+  slic_compactness: 10
+  split: [0.8, 0.1, 0.1]
+  split_dir: ./splits
+  split_index: 0
+  split_mode: standard
+  task: graph
+  task_type: classification
+  to_undirected: False
+  transductive: False
+  transform: none
+  tu_simple: True
+devices: 1
+example_arg: example
+example_group:
+  example_arg: example
+experiment:
+  dir: 
+  running_experiment: False
+gnn:
+  act: relu
+  agg: mean
+  att_final_linear: False
+  att_final_linear_bn: False
+  att_heads: 1
+  batchnorm: True
+  clear_feature: True
+  dim_edge: 64
+  dim_inner: 64
+  dropout: 0.0
+  head: san_graph
+  keep_edge: 0.5
+  l2norm: True
+  layer_type: generalconv
+  layers_mp: 2
+  layers_post_mp: 3
+  layers_pre_mp: 0
+  msg_direction: single
+  normalize_adj: False
+  residual: False
+  self_msg: concat
+  skip_every: 1
+  stage_type: stack
+gpu_mem: False
+graphormer:
+  attention_dropout: 0.0
+  dropout: 0.0
+  embed_dim: 80
+  input_dropout: 0.0
+  mlp_dropout: 0.0
+  num_heads: 4
+  num_layers: 6
+  use_graph_token: True
+gt:
+  attn_dropout: 0.5
+  attn_scale: sparse
+  batch_norm: True
+  bigbird:
+    add_cross_attention: False
+    attention_type: block_sparse
+    block_size: 3
+    chunk_size_feed_forward: 0
+    hidden_act: relu
+    is_decoder: False
+    layer_norm_eps: 1e-06
+    max_position_embeddings: 128
+    num_random_blocks: 3
+    use_bias: False
+  dim_hidden: 64
+  dropout: 0.05
+  full_graph: True
+  gamma: 1e-05
+  layer_norm: False
+  layer_type: CustomGatedGCN+RotationTransformer
+  layers: 10
+  n_heads: 4
+  pna_degrees: []
+  residual: True
+max_degree: 11
+mem:
+  inplace: False
+metric_agg: argmax
+metric_best: auc
+model:
+  edge_decoding: dot
+  graph_pooling: mean
+  loss_fun: cross_entropy
+  match_upper: True
+  size_average: mean
+  thresh: 0.5
+  type: GPSModel
+name_tag: 
+num_threads: 6
+num_workers: 0
+optim:
+  base_lr: 0.0005
+  batch_accumulation: 1
+  clip_grad_norm: True
+  clip_grad_norm_value: 1.0
+  lr_decay: 0.1
+  max_epoch: 100
+  min_lr: 0.0
+  momentum: 0.9
+  num_warmup_epochs: 5
+  optimizer: adamW
+  reduce_factor: 0.1
+  schedule_patience: 10
+  scheduler: cosine_with_warmup
+  steps: [30, 60, 90]
+  weight_decay: 1e-05
+out_dir: results/ogbg-molhiv-GPS+RWSE+RoGPE
+posenc_ElstaticSE:
+  dim_pe: 16
+  enable: False
+  kernel:
+    times: []
+    times_func: range(10)
+  layers: 3
+  model: none
+  n_heads: 4
+  pass_as_var: False
+  post_layers: 0
+  raw_norm_type: none
+posenc_EquivStableLapPE:
+  eigen:
+    eigvec_norm: L2
+    laplacian_norm: sym
+    max_freqs: 10
+  enable: False
+  raw_norm_type: none
+posenc_GraphormerBias:
+  dim_pe: 0
+  enable: False
+  node_degrees_only: False
+  num_in_degrees: None
+  num_out_degrees: None
+  num_spatial_types: None
+posenc_HKdiagSE:
+  dim_pe: 16
+  enable: False
+  kernel:
+    times: []
+    times_func: 
+  layers: 3
+  model: none
+  n_heads: 4
+  pass_as_var: False
+  post_layers: 0
+  raw_norm_type: none
+posenc_LapPE:
+  dim_pe: 16
+  eigen:
+    eigvec_norm: L2
+    laplacian_norm: sym
+    max_freqs: 10
+  enable: False
+  layers: 3
+  model: none
+  n_heads: 4
+  pass_as_var: False
+  post_layers: 0
+  raw_norm_type: none
+posenc_RWSE:
+  dim_pe: 16
+  enable: True
+  kernel:
+    times: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+    times_func: range(1,17)
+  layers: 3
+  model: Linear
+  n_heads: 4
+  pass_as_var: False
+  post_layers: 0
+  raw_norm_type: BatchNorm
+posenc_RoGPE:
+  coeffs:
+    eigvec_norm: L2
+    func_name: random_walk
+    input_pe: None
+    input_pe_dim: 0
+    k_hop: 17
+    laplacian_norm: sym
+    max_freqs: 10
+    n_coeffs: 16
+    other_pe: False
+  dim_pe: 0
+  duplicate_angles: False
+  enable: True
+  gamma:
+    gamma_aggregation: sum
+    gamma_range: 7
+    gamma_weight: laplacian
+  layers: 3
+  model: none
+  n_heads: 4
+  non_overlapping_rotation: False
+  pass_as_var: False
+  phis:
+    angle_factor: 1.0
+    angle_model: MultiMLP
+    dropout: 0.25
+    n_phis: 5
+    phis_activation: relu
+    phis_aggregate: mean
+    phis_hidden_dim: 32
+    phis_layers: 3
+  post_layers: 0
+  raw_norm_type: none
+  use_bn: True
+posenc_SignNet:
+  dim_pe: 16
+  eigen:
+    eigvec_norm: L2
+    laplacian_norm: sym
+    max_freqs: 10
+  enable: False
+  layers: 3
+  model: none
+  n_heads: 4
+  pass_as_var: False
+  phi_hidden_dim: 64
+  phi_out_dim: 4
+  post_layers: 0
+  raw_norm_type: none
+pretrained:
+  dir: 
+  freeze_main: False
+  reset_prediction_head: True
+print: both
+round: 5
+run_dir: results/ogbg-molhiv-GPS+RWSE+RoGPE/10
+run_id: 10
+run_multiple_splits: []
+seed: 10
+share:
+  dim_in: 9
+  dim_out: 2
+  num_splits: 3
+tensorboard_agg: True
+tensorboard_each_run: False
+train:
+  auto_resume: False
+  batch_size: 32
+  ckpt_best: True
+  ckpt_clean: True
+  ckpt_period: 100
+  enable_ckpt: True
+  epoch_resume: -1
+  eval_period: 1
+  iter_per_epoch: 32
+  mode: custom
+  neighbor_sizes: [20, 15, 10, 5]
+  node_per_graph: 32
+  radius: extend
+  sample_node: False
+  sampler: full_batch
+  skip_train_eval: False
+  walk_length: 4
+val:
+  node_per_graph: 32
+  radius: extend
+  sample_node: False
+  sampler: full_batch
+view_emb: False
+wandb:
+  entity: gtransformers
+  name: 
+  project: molhiv
+  use: False
+Num parameters: 544915
+Start from epoch 0
+train: {'epoch': 0, 'time_epoch': 353.87887, 'eta': 35034.00797, 'eta_hours': 9.73167, 'loss': 0.71598529, 'lr': 0.0, 'params': 544915, 'time_iter': 0.34391, 'accuracy': 0.05988, 'precision': 0.03787, 'recall': 0.98782, 'f1': 0.07295, 'auc': 0.52182}
+...computing epoch stats took: 0.08s
+val: {'epoch': 0, 'time_epoch': 16.87317, 'loss': 0.71519591, 'lr': 0, 'params': 544915, 'time_iter': 0.1308, 'accuracy': 0.03331, 'precision': 0.01949, 'recall': 0.97531, 'f1': 0.03822, 'auc': 0.46074}
+...computing epoch stats took: 0.01s
+test: {'epoch': 0, 'time_epoch': 16.25806, 'loss': 0.71598013, 'lr': 0, 'params': 544915, 'time_iter': 0.12603, 'accuracy': 0.05665, 'precision': 0.03219, 'recall': 0.99231, 'f1': 0.06235, 'auc': 0.49065}
+...computing epoch stats took: 0.01s
+> Epoch 0: took 387.2s (avg 387.2s) | Best so far: epoch 0	train_loss: 0.7160 train_auc: 0.5218	val_loss: 0.7152 val_auc: 0.4607	test_loss: 0.7160 test_auc: 0.4906
+-----------------------------------------------------------
+train: {'epoch': 1, 'time_epoch': 297.03973, 'eta': 31895.01121, 'eta_hours': 8.85973, 'loss': 0.23517736, 'lr': 0.0001, 'params': 544915, 'time_iter': 0.28867, 'accuracy': 0.94018, 'precision': 0.03418, 'recall': 0.02192, 'f1': 0.02671, 'auc': 0.58391}
+...computing epoch stats took: 0.08s
+val: {'epoch': 1, 'time_epoch': 14.15766, 'loss': 0.11158717, 'lr': 0, 'params': 544915, 'time_iter': 0.10975, 'accuracy': 0.98031, 'precision': 0.0, 'recall': 0.0, 'f1': 0.0, 'auc': 0.57176}
+...computing epoch stats took: 0.02s
+test: {'epoch': 1, 'time_epoch': 11.05601, 'loss': 0.13649615, 'lr': 0, 'params': 544915, 'time_iter': 0.08571, 'accuracy': 0.96839, 'precision': 0.0, 'recall': 0.0, 'f1': 0.0, 'auc': 0.70451}
+...computing epoch stats took: 0.01s
+> Epoch 1: took 322.4s (avg 354.8s) | Best so far: epoch 1	train_loss: 0.2352 train_auc: 0.5839	val_loss: 0.1116 val_auc: 0.5718	test_loss: 0.1365 test_auc: 0.7045
+-----------------------------------------------------------
+train: {'epoch': 2, 'time_epoch': 314.30584, 'eta': 31208.92346, 'eta_hours': 8.66915, 'loss': 0.15231808, 'lr': 0.0002, 'params': 544915, 'time_iter': 0.30545, 'accuracy': 0.96255, 'precision': 0.0, 'recall': 0.0, 'f1': 0.0, 'auc': 0.67482}
+...computing epoch stats took: 0.07s
+val: {'epoch': 2, 'time_epoch': 12.59548, 'loss': 0.09823576, 'lr': 0, 'params': 544915, 'time_iter': 0.09764, 'accuracy': 0.98031, 'precision': 0.0, 'recall': 0.0, 'f1': 0.0, 'auc': 0.6404}
+...computing epoch stats took: 0.01s
+test: {'epoch': 2, 'time_epoch': 12.60528, 'loss': 0.1215236, 'lr': 0, 'params': 544915, 'time_iter': 0.09772, 'accuracy': 0.96839, 'precision': 0.0, 'recall': 0.0, 'f1': 0.0, 'auc': 0.72263}
+...computing epoch stats took: 0.01s
+> Epoch 2: took 339.6s (avg 349.7s) | Best so far: epoch 2	train_loss: 0.1523 train_auc: 0.6748	val_loss: 0.0982 val_auc: 0.6404	test_loss: 0.1215 test_auc: 0.7226
+-----------------------------------------------------------
+train: {'epoch': 3, 'time_epoch': 302.99033, 'eta': 30437.15447, 'eta_hours': 8.45477, 'loss': 0.14213697, 'lr': 0.0003, 'params': 544915, 'time_iter': 0.29445, 'accuracy': 0.96252, 'precision': 0.46667, 'recall': 0.00568, 'f1': 0.01123, 'auc': 0.72456}
+val: {'epoch': 3, 'time_epoch': 12.44824, 'loss': 0.09180303, 'lr': 0, 'params': 544915, 'time_iter': 0.0965, 'accuracy': 0.98079, 'precision': 0.75, 'recall': 0.03704, 'f1': 0.07059, 'auc': 0.66387}
+test: {'epoch': 3, 'time_epoch': 12.54005, 'loss': 0.12171844, 'lr': 0, 'params': 544915, 'time_iter': 0.09721, 'accuracy': 0.96985, 'precision': 0.71429, 'recall': 0.07692, 'f1': 0.13889, 'auc': 0.7208}
+> Epoch 3: took 328.1s (avg 344.3s) | Best so far: epoch 3	train_loss: 0.1421 train_auc: 0.7246	val_loss: 0.0918 val_auc: 0.6639	test_loss: 0.1217 test_auc: 0.7208
+-----------------------------------------------------------
+train: {'epoch': 4, 'time_epoch': 334.48986, 'eta': 30451.38789, 'eta_hours': 8.45872, 'loss': 0.13803522, 'lr': 0.0004, 'params': 544915, 'time_iter': 0.32506, 'accuracy': 0.96286, 'precision': 0.61905, 'recall': 0.0211, 'f1': 0.04082, 'auc': 0.73348}
+val: {'epoch': 4, 'time_epoch': 13.95872, 'loss': 0.09435368, 'lr': 0, 'params': 544915, 'time_iter': 0.10821, 'accuracy': 0.98031, 'precision': 0.5, 'recall': 0.08642, 'f1': 0.14737, 'auc': 0.70128}
+test: {'epoch': 4, 'time_epoch': 14.31284, 'loss': 0.12072413, 'lr': 0, 'params': 544915, 'time_iter': 0.11095, 'accuracy': 0.96839, 'precision': 0.5, 'recall': 0.08462, 'f1': 0.14474, 'auc': 0.73517}
+> Epoch 4: took 362.9s (avg 348.0s) | Best so far: epoch 4	train_loss: 0.1380 train_auc: 0.7335	val_loss: 0.0944 val_auc: 0.7013	test_loss: 0.1207 test_auc: 0.7352
+-----------------------------------------------------------
+train: {'epoch': 5, 'time_epoch': 297.69502, 'eta': 29772.92772, 'eta_hours': 8.27026, 'loss': 0.13786273, 'lr': 0.0005, 'params': 544915, 'time_iter': 0.28931, 'accuracy': 0.96249, 'precision': 0.48718, 'recall': 0.03084, 'f1': 0.05802, 'auc': 0.74801}
+val: {'epoch': 5, 'time_epoch': 13.29794, 'loss': 0.09516763, 'lr': 0, 'params': 544915, 'time_iter': 0.10308, 'accuracy': 0.98031, 'precision': 0.0, 'recall': 0.0, 'f1': 0.0, 'auc': 0.7083}
+test: {'epoch': 5, 'time_epoch': 12.56859, 'loss': 0.12903379, 'lr': 0, 'params': 544915, 'time_iter': 0.09743, 'accuracy': 0.96839, 'precision': 0.0, 'recall': 0.0, 'f1': 0.0, 'auc': 0.73611}
+> Epoch 5: took 323.7s (avg 344.0s) | Best so far: epoch 5	train_loss: 0.1379 train_auc: 0.7480	val_loss: 0.0952 val_auc: 0.7083	test_loss: 0.1290 test_auc: 0.7361
+-----------------------------------------------------------
+train: {'epoch': 6, 'time_epoch': 310.55562, 'eta': 29374.11987, 'eta_hours': 8.15948, 'loss': 0.13511635, 'lr': 0.00049986, 'params': 544915, 'time_iter': 0.3018, 'accuracy': 0.96243, 'precision': 0.46875, 'recall': 0.02435, 'f1': 0.0463, 'auc': 0.75972}
+val: {'epoch': 6, 'time_epoch': 13.58303, 'loss': 0.08686046, 'lr': 0, 'params': 544915, 'time_iter': 0.10529, 'accuracy': 0.98128, 'precision': 0.7, 'recall': 0.08642, 'f1': 0.15385, 'auc': 0.70966}
+test: {'epoch': 6, 'time_epoch': 14.56948, 'loss': 0.11736929, 'lr': 0, 'params': 544915, 'time_iter': 0.11294, 'accuracy': 0.97082, 'precision': 0.66667, 'recall': 0.15385, 'f1': 0.25, 'auc': 0.74765}
+> Epoch 6: took 338.8s (avg 343.2s) | Best so far: epoch 6	train_loss: 0.1351 train_auc: 0.7597	val_loss: 0.0869 val_auc: 0.7097	test_loss: 0.1174 test_auc: 0.7477
+-----------------------------------------------------------
+train: {'epoch': 7, 'time_epoch': 306.72802, 'eta': 28953.35771, 'eta_hours': 8.0426, 'loss': 0.12993117, 'lr': 0.00049945, 'params': 544915, 'time_iter': 0.29808, 'accuracy': 0.96307, 'precision': 0.56296, 'recall': 0.06169, 'f1': 0.11119, 'auc': 0.77601}
+val: {'epoch': 7, 'time_epoch': 13.11902, 'loss': 0.08568488, 'lr': 0, 'params': 544915, 'time_iter': 0.1017, 'accuracy': 0.98079, 'precision': 0.6, 'recall': 0.07407, 'f1': 0.13187, 'auc': 0.6909}
+test: {'epoch': 7, 'time_epoch': 11.62402, 'loss': 0.11888356, 'lr': 0, 'params': 544915, 'time_iter': 0.09011, 'accuracy': 0.96937, 'precision': 0.625, 'recall': 0.07692, 'f1': 0.13699, 'auc': 0.74362}
+> Epoch 7: took 331.6s (avg 341.8s) | Best so far: epoch 6	train_loss: 0.1351 train_auc: 0.7597	val_loss: 0.0869 val_auc: 0.7097	test_loss: 0.1174 test_auc: 0.7477
+-----------------------------------------------------------
+train: {'epoch': 8, 'time_epoch': 313.71459, 'eta': 28628.57841, 'eta_hours': 7.95238, 'loss': 0.12988843, 'lr': 0.00049877, 'params': 544915, 'time_iter': 0.30487, 'accuracy': 0.96295, 'precision': 0.53988, 'recall': 0.07143, 'f1': 0.12616, 'auc': 0.78564}
+val: {'epoch': 8, 'time_epoch': 13.96976, 'loss': 0.08492799, 'lr': 0, 'params': 544915, 'time_iter': 0.10829, 'accuracy': 0.98128, 'precision': 0.64286, 'recall': 0.11111, 'f1': 0.18947, 'auc': 0.74886}
+test: {'epoch': 8, 'time_epoch': 12.54902, 'loss': 0.11495577, 'lr': 0, 'params': 544915, 'time_iter': 0.09728, 'accuracy': 0.97082, 'precision': 0.63158, 'recall': 0.18462, 'f1': 0.28571, 'auc': 0.76621}
+> Epoch 8: took 340.4s (avg 341.6s) | Best so far: epoch 8	train_loss: 0.1299 train_auc: 0.7856	val_loss: 0.0849 val_auc: 0.7489	test_loss: 0.1150 test_auc: 0.7662
+-----------------------------------------------------------
+train: {'epoch': 9, 'time_epoch': 318.03225, 'eta': 28344.87106, 'eta_hours': 7.87358, 'loss': 0.12742061, 'lr': 0.00049782, 'params': 544915, 'time_iter': 0.30907, 'accuracy': 0.96383, 'precision': 0.575, 'recall': 0.13068, 'f1': 0.21296, 'auc': 0.78878}
+val: {'epoch': 9, 'time_epoch': 16.55168, 'loss': 0.08521782, 'lr': 0, 'params': 544915, 'time_iter': 0.12831, 'accuracy': 0.98079, 'precision': 0.6, 'recall': 0.07407, 'f1': 0.13187, 'auc': 0.73986}
+test: {'epoch': 9, 'time_epoch': 16.01426, 'loss': 0.11362579, 'lr': 0, 'params': 544915, 'time_iter': 0.12414, 'accuracy': 0.96888, 'precision': 0.53846, 'recall': 0.10769, 'f1': 0.17949, 'auc': 0.77487}
+> Epoch 9: took 350.7s (avg 342.5s) | Best so far: epoch 8	train_loss: 0.1299 train_auc: 0.7856	val_loss: 0.0849 val_auc: 0.7489	test_loss: 0.1150 test_auc: 0.7662
+-----------------------------------------------------------
+train: {'epoch': 10, 'time_epoch': 325.02445, 'eta': 28111.49608, 'eta_hours': 7.80875, 'loss': 0.12487222, 'lr': 0.00049659, 'params': 544915, 'time_iter': 0.31586, 'accuracy': 0.96468, 'precision': 0.59722, 'recall': 0.17451, 'f1': 0.2701, 'auc': 0.79647}
+val: {'epoch': 10, 'time_epoch': 14.5642, 'loss': 0.0850497, 'lr': 0, 'params': 544915, 'time_iter': 0.1129, 'accuracy': 0.98031, 'precision': 0.5, 'recall': 0.08642, 'f1': 0.14737, 'auc': 0.73184}
+test: {'epoch': 10, 'time_epoch': 15.33403, 'loss': 0.12296867, 'lr': 0, 'params': 544915, 'time_iter': 0.11887, 'accuracy': 0.96693, 'precision': 0.28571, 'recall': 0.03077, 'f1': 0.05556, 'auc': 0.744}
+> Epoch 10: took 355.1s (avg 343.7s) | Best so far: epoch 8	train_loss: 0.1299 train_auc: 0.7856	val_loss: 0.0849 val_auc: 0.7489	test_loss: 0.1150 test_auc: 0.7662
+-----------------------------------------------------------
+train: {'epoch': 11, 'time_epoch': 299.21238, 'eta': 27673.55766, 'eta_hours': 7.6871, 'loss': 0.1246299, 'lr': 0.00049509, 'params': 544915, 'time_iter': 0.29078, 'accuracy': 0.96386, 'precision': 0.55527, 'recall': 0.17532, 'f1': 0.2665, 'auc': 0.79784}
+val: {'epoch': 11, 'time_epoch': 12.74219, 'loss': 0.08234904, 'lr': 0, 'params': 544915, 'time_iter': 0.09878, 'accuracy': 0.98152, 'precision': 0.58065, 'recall': 0.22222, 'f1': 0.32143, 'auc': 0.74301}
+test: {'epoch': 11, 'time_epoch': 12.4221, 'loss': 0.11220803, 'lr': 0, 'params': 544915, 'time_iter': 0.0963, 'accuracy': 0.96961, 'precision': 0.53731, 'recall': 0.27692, 'f1': 0.36548, 'auc': 0.75769}
+> Epoch 11: took 324.5s (avg 342.1s) | Best so far: epoch 8	train_loss: 0.1299 train_auc: 0.7856	val_loss: 0.0849 val_auc: 0.7489	test_loss: 0.1150 test_auc: 0.7662
+-----------------------------------------------------------
+train: {'epoch': 12, 'time_epoch': 304.91165, 'eta': 27295.10296, 'eta_hours': 7.58197, 'loss': 0.12304089, 'lr': 0.00049333, 'params': 544915, 'time_iter': 0.29632, 'accuracy': 0.96401, 'precision': 0.55634, 'recall': 0.19237, 'f1': 0.28589, 'auc': 0.80753}
+val: {'epoch': 12, 'time_epoch': 14.12119, 'loss': 0.08159866, 'lr': 0, 'params': 544915, 'time_iter': 0.10947, 'accuracy': 0.98152, 'precision': 0.6, 'recall': 0.18519, 'f1': 0.28302, 'auc': 0.75839}
+test: {'epoch': 12, 'time_epoch': 13.0735, 'loss': 0.11557935, 'lr': 0, 'params': 544915, 'time_iter': 0.10134, 'accuracy': 0.96961, 'precision': 0.54717, 'recall': 0.22308, 'f1': 0.31694, 'auc': 0.77122}
+> Epoch 12: took 332.2s (avg 341.3s) | Best so far: epoch 12	train_loss: 0.1230 train_auc: 0.8075	val_loss: 0.0816 val_auc: 0.7584	test_loss: 0.1156 test_auc: 0.7712
+-----------------------------------------------------------
+train: {'epoch': 13, 'time_epoch': 301.31225, 'eta': 26905.04384, 'eta_hours': 7.47362, 'loss': 0.12142276, 'lr': 0.0004913, 'params': 544915, 'time_iter': 0.29282, 'accuracy': 0.96532, 'precision': 0.61017, 'recall': 0.20455, 'f1': 0.30638, 'auc': 0.81339}
+val: {'epoch': 13, 'time_epoch': 13.3285, 'loss': 0.08080686, 'lr': 0, 'params': 544915, 'time_iter': 0.10332, 'accuracy': 0.98152, 'precision': 0.57576, 'recall': 0.23457, 'f1': 0.33333, 'auc': 0.76739}
+test: {'epoch': 13, 'time_epoch': 12.89673, 'loss': 0.11267999, 'lr': 0, 'params': 544915, 'time_iter': 0.09997, 'accuracy': 0.96839, 'precision': 0.5, 'recall': 0.28462, 'f1': 0.36275, 'auc': 0.78005}
+> Epoch 13: took 327.7s (avg 340.4s) | Best so far: epoch 13	train_loss: 0.1214 train_auc: 0.8134	val_loss: 0.0808 val_auc: 0.7674	test_loss: 0.1127 test_auc: 0.7801
+-----------------------------------------------------------
+train: {'epoch': 14, 'time_epoch': 309.03625, 'eta': 26570.58697, 'eta_hours': 7.38072, 'loss': 0.12045953, 'lr': 0.00048901, 'params': 544915, 'time_iter': 0.30033, 'accuracy': 0.96538, 'precision': 0.60356, 'recall': 0.21997, 'f1': 0.32243, 'auc': 0.81687}
+val: {'epoch': 14, 'time_epoch': 13.25648, 'loss': 0.08131835, 'lr': 0, 'params': 544915, 'time_iter': 0.10276, 'accuracy': 0.98128, 'precision': 0.58333, 'recall': 0.17284, 'f1': 0.26667, 'auc': 0.75893}
+test: {'epoch': 14, 'time_epoch': 12.30388, 'loss': 0.11593947, 'lr': 0, 'params': 544915, 'time_iter': 0.09538, 'accuracy': 0.96693, 'precision': 0.41176, 'recall': 0.10769, 'f1': 0.17073, 'auc': 0.77305}
+> Epoch 14: took 334.7s (avg 340.0s) | Best so far: epoch 13	train_loss: 0.1214 train_auc: 0.8134	val_loss: 0.0808 val_auc: 0.7674	test_loss: 0.1127 test_auc: 0.7801
+-----------------------------------------------------------
+train: {'epoch': 15, 'time_epoch': 312.46391, 'eta': 26257.30286, 'eta_hours': 7.2937, 'loss': 0.11859859, 'lr': 0.00048645, 'params': 544915, 'time_iter': 0.30366, 'accuracy': 0.96602, 'precision': 0.6168, 'recall': 0.24432, 'f1': 0.35, 'auc': 0.82173}
+val: {'epoch': 15, 'time_epoch': 15.03961, 'loss': 0.08175528, 'lr': 0, 'params': 544915, 'time_iter': 0.11659, 'accuracy': 0.98079, 'precision': 0.55, 'recall': 0.1358, 'f1': 0.21782, 'auc': 0.75378}
+test: {'epoch': 15, 'time_epoch': 12.89224, 'loss': 0.11348493, 'lr': 0, 'params': 544915, 'time_iter': 0.09994, 'accuracy': 0.96937, 'precision': 0.54762, 'recall': 0.17692, 'f1': 0.26744, 'auc': 0.76124}
+> Epoch 15: took 340.5s (avg 340.0s) | Best so far: epoch 13	train_loss: 0.1214 train_auc: 0.8134	val_loss: 0.0808 val_auc: 0.7674	test_loss: 0.1127 test_auc: 0.7801
+-----------------------------------------------------------
+train: {'epoch': 16, 'time_epoch': 330.76845, 'eta': 26033.48445, 'eta_hours': 7.23152, 'loss': 0.11858967, 'lr': 0.00048364, 'params': 544915, 'time_iter': 0.32145, 'accuracy': 0.96672, 'precision': 0.64361, 'recall': 0.24919, 'f1': 0.35927, 'auc': 0.81915}
+val: {'epoch': 16, 'time_epoch': 14.08344, 'loss': 0.08312723, 'lr': 0, 'params': 544915, 'time_iter': 0.10917, 'accuracy': 0.98177, 'precision': 0.65, 'recall': 0.16049, 'f1': 0.25743, 'auc': 0.77545}
+test: {'epoch': 16, 'time_epoch': 11.81932, 'loss': 0.11296122, 'lr': 0, 'params': 544915, 'time_iter': 0.09162, 'accuracy': 0.96985, 'precision': 0.54412, 'recall': 0.28462, 'f1': 0.37374, 'auc': 0.76618}
+> Epoch 16: took 356.8s (avg 341.0s) | Best so far: epoch 16	train_loss: 0.1186 train_auc: 0.8192	val_loss: 0.0831 val_auc: 0.7754	test_loss: 0.1130 test_auc: 0.7662
+-----------------------------------------------------------
+train: {'epoch': 17, 'time_epoch': 302.78342, 'eta': 25670.29538, 'eta_hours': 7.13064, 'loss': 0.11593053, 'lr': 0.00048057, 'params': 544915, 'time_iter': 0.29425, 'accuracy': 0.96672, 'precision': 0.63673, 'recall': 0.25893, 'f1': 0.36815, 'auc': 0.82851}
+val: {'epoch': 17, 'time_epoch': 13.10401, 'loss': 0.08644493, 'lr': 0, 'params': 544915, 'time_iter': 0.10158, 'accuracy': 0.97666, 'precision': 0.34694, 'recall': 0.20988, 'f1': 0.26154, 'auc': 0.75526}
+test: {'epoch': 17, 'time_epoch': 12.87199, 'loss': 0.11843838, 'lr': 0, 'params': 544915, 'time_iter': 0.09978, 'accuracy': 0.96693, 'precision': 0.46875, 'recall': 0.34615, 'f1': 0.39823, 'auc': 0.77074}
+> Epoch 17: took 328.9s (avg 340.3s) | Best so far: epoch 16	train_loss: 0.1186 train_auc: 0.8192	val_loss: 0.0831 val_auc: 0.7754	test_loss: 0.1130 test_auc: 0.7662
+-----------------------------------------------------------
+train: {'epoch': 18, 'time_epoch': 281.53608, 'eta': 25222.88403, 'eta_hours': 7.00636, 'loss': 0.11659346, 'lr': 0.00047725, 'params': 544915, 'time_iter': 0.2736, 'accuracy': 0.96623, 'precision': 0.62526, 'recall': 0.24513, 'f1': 0.35219, 'auc': 0.83329}
+val: {'epoch': 18, 'time_epoch': 13.1613, 'loss': 0.08126539, 'lr': 0, 'params': 544915, 'time_iter': 0.10203, 'accuracy': 0.98055, 'precision': 0.51351, 'recall': 0.23457, 'f1': 0.32203, 'auc': 0.76276}
+test: {'epoch': 18, 'time_epoch': 12.05624, 'loss': 0.12140186, 'lr': 0, 'params': 544915, 'time_iter': 0.09346, 'accuracy': 0.96742, 'precision': 0.47872, 'recall': 0.34615, 'f1': 0.40179, 'auc': 0.76509}
+> Epoch 18: took 306.9s (avg 338.6s) | Best so far: epoch 16	train_loss: 0.1186 train_auc: 0.8192	val_loss: 0.0831 val_auc: 0.7754	test_loss: 0.1130 test_auc: 0.7662
+-----------------------------------------------------------
+train: {'epoch': 19, 'time_epoch': 294.96429, 'eta': 24845.77306, 'eta_hours': 6.9016, 'loss': 0.11500254, 'lr': 0.00047368, 'params': 544915, 'time_iter': 0.28665, 'accuracy': 0.96672, 'precision': 0.64301, 'recall': 0.25, 'f1': 0.36002, 'auc': 0.83875}
+val: {'epoch': 19, 'time_epoch': 12.62975, 'loss': 0.08058736, 'lr': 0, 'params': 544915, 'time_iter': 0.09791, 'accuracy': 0.98128, 'precision': 0.58333, 'recall': 0.17284, 'f1': 0.26667, 'auc': 0.7695}
+test: {'epoch': 19, 'time_epoch': 13.54847, 'loss': 0.11474284, 'lr': 0, 'params': 544915, 'time_iter': 0.10503, 'accuracy': 0.96888, 'precision': 0.52941, 'recall': 0.13846, 'f1': 0.21951, 'auc': 0.77104}
+> Epoch 19: took 321.3s (avg 337.7s) | Best so far: epoch 16	train_loss: 0.1186 train_auc: 0.8192	val_loss: 0.0831 val_auc: 0.7754	test_loss: 0.1130 test_auc: 0.7662
+-----------------------------------------------------------
+train: {'epoch': 20, 'time_epoch': 285.24941, 'eta': 24439.93912, 'eta_hours': 6.78887, 'loss': 0.1138133, 'lr': 0.00046987, 'params': 544915, 'time_iter': 0.27721, 'accuracy': 0.96727, 'precision': 0.65226, 'recall': 0.26948, 'f1': 0.38139, 'auc': 0.83843}
+val: {'epoch': 20, 'time_epoch': 13.1846, 'loss': 0.07962383, 'lr': 0, 'params': 544915, 'time_iter': 0.10221, 'accuracy': 0.98031, 'precision': 0.5, 'recall': 0.16049, 'f1': 0.24299, 'auc': 0.76288}
+test: {'epoch': 20, 'time_epoch': 11.49912, 'loss': 0.1137632, 'lr': 0, 'params': 544915, 'time_iter': 0.08914, 'accuracy': 0.96864, 'precision': 0.5102, 'recall': 0.19231, 'f1': 0.27933, 'auc': 0.76748}
+> Epoch 20: took 310.0s (avg 336.4s) | Best so far: epoch 16	train_loss: 0.1186 train_auc: 0.8192	val_loss: 0.0831 val_auc: 0.7754	test_loss: 0.1130 test_auc: 0.7662
+-----------------------------------------------------------
+train: {'epoch': 21, 'time_epoch': 279.34082, 'eta': 24024.11877, 'eta_hours': 6.67337, 'loss': 0.11348083, 'lr': 0.00046581, 'params': 544915, 'time_iter': 0.27147, 'accuracy': 0.96766, 'precision': 0.66342, 'recall': 0.27679, 'f1': 0.39061, 'auc': 0.83864}
+val: {'epoch': 21, 'time_epoch': 13.73251, 'loss': 0.07658763, 'lr': 0, 'params': 544915, 'time_iter': 0.10645, 'accuracy': 0.98055, 'precision': 0.51724, 'recall': 0.18519, 'f1': 0.27273, 'auc': 0.81248}
+test: {'epoch': 21, 'time_epoch': 19.06832, 'loss': 0.11675777, 'lr': 0, 'params': 544915, 'time_iter': 0.14782, 'accuracy': 0.96669, 'precision': 0.44262, 'recall': 0.20769, 'f1': 0.28272, 'auc': 0.77632}
+> Epoch 21: took 312.3s (avg 335.3s) | Best so far: epoch 21	train_loss: 0.1135 train_auc: 0.8386	val_loss: 0.0766 val_auc: 0.8125	test_loss: 0.1168 test_auc: 0.7763
+-----------------------------------------------------------
+train: {'epoch': 22, 'time_epoch': 312.4637, 'eta': 23731.05583, 'eta_hours': 6.59196, 'loss': 0.1130894, 'lr': 0.00046152, 'params': 544915, 'time_iter': 0.30366, 'accuracy': 0.96799, 'precision': 0.67723, 'recall': 0.2776, 'f1': 0.39378, 'auc': 0.83719}
+val: {'epoch': 22, 'time_epoch': 13.90699, 'loss': 0.08065924, 'lr': 0, 'params': 544915, 'time_iter': 0.10781, 'accuracy': 0.98128, 'precision': 0.55556, 'recall': 0.24691, 'f1': 0.34188, 'auc': 0.77087}
+test: {'epoch': 22, 'time_epoch': 11.59556, 'loss': 0.11616417, 'lr': 0, 'params': 544915, 'time_iter': 0.08989, 'accuracy': 0.96839, 'precision': 0.5, 'recall': 0.29231, 'f1': 0.36893, 'auc': 0.76864}
+> Epoch 22: took 338.1s (avg 335.4s) | Best so far: epoch 21	train_loss: 0.1135 train_auc: 0.8386	val_loss: 0.0766 val_auc: 0.8125	test_loss: 0.1168 test_auc: 0.7763
+-----------------------------------------------------------
+train: {'epoch': 23, 'time_epoch': 302.20167, 'eta': 23403.87974, 'eta_hours': 6.50108, 'loss': 0.111018, 'lr': 0.000457, 'params': 544915, 'time_iter': 0.29368, 'accuracy': 0.96742, 'precision': 0.65094, 'recall': 0.28003, 'f1': 0.3916, 'auc': 0.85206}
+val: {'epoch': 23, 'time_epoch': 13.25862, 'loss': 0.0793995, 'lr': 0, 'params': 544915, 'time_iter': 0.10278, 'accuracy': 0.97982, 'precision': 0.47059, 'recall': 0.19753, 'f1': 0.27826, 'auc': 0.79521}
+test: {'epoch': 23, 'time_epoch': 12.604, 'loss': 0.11353797, 'lr': 0, 'params': 544915, 'time_iter': 0.09771, 'accuracy': 0.96864, 'precision': 0.51429, 'recall': 0.13846, 'f1': 0.21818, 'auc': 0.78153}
+> Epoch 23: took 328.2s (avg 335.1s) | Best so far: epoch 21	train_loss: 0.1135 train_auc: 0.8386	val_loss: 0.0766 val_auc: 0.8125	test_loss: 0.1168 test_auc: 0.7763
+-----------------------------------------------------------

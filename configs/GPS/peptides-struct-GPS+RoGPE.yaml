@@ -1,0 +1,82 @@
+out_dir: results
+metric_best: mae
+metric_agg: argmin
+wandb:
+  use: True
+  project: peptides-struct
+dataset:
+  format: OGB
+  name: peptides-structural
+  task: graph
+  task_type: regression
+  transductive: False
+  node_encoder: True
+  node_encoder_name: Atom+RoGPE
+  node_encoder_bn: False
+  edge_encoder: True
+  edge_encoder_name: Bond
+  edge_encoder_bn: False
+posenc_RoGPE:
+  enable: True
+  duplicate_angles: False
+  use_bn: True
+  coeffs:
+    k_hop: 10
+    func_name: eigen
+  phis:
+    angle_model: MultiMLP
+    n_phis: 5
+    phis_hidden_dim: 32
+    phis_layers: 3
+    phis_activation: relu
+    phis_aggregate: mean
+    dropout: 0.0
+    angle_factor: 5e-1
+  gamma:
+    gamma_weight: laplacian
+    gamma_range: 7
+    gamma_aggregation: sum
+train:
+  mode: custom
+  batch_size: 128
+  eval_period: 1
+  ckpt_period: 100
+model:
+  type: GPSModel
+  loss_fun: l1
+  graph_pooling: mean
+gt:
+  layer_type: CustomGatedGCN+RotationTransformer
+  attn_scale: dense
+  layers: 4
+  n_heads: 4
+  dim_hidden: 96  # `gt.dim_hidden` must match `gnn.dim_inner`
+  dropout: 0.05
+  attn_dropout: 0.5
+  layer_norm: False
+  batch_norm: True
+gnn:
+  head: default
+  layers_pre_mp: 0
+  layers_post_mp: 1  # Not used when `gnn.head: san_graph`
+  dim_inner: 96  # `gt.dim_hidden` must match `gnn.dim_inner`
+  batchnorm: True
+  act: relu
+  dropout: 0.0
+optim:
+  clip_grad_norm: True
+  optimizer: adamW
+  weight_decay: 0.0
+  base_lr: 0.0003
+  max_epoch: 200
+  scheduler: cosine_with_warmup
+  num_warmup_epochs: 10
+#optim:
+#  optimizer: adamW
+#  weight_decay: 0.0
+#  base_lr: 0.0003
+#  max_epoch: 500
+#  scheduler: reduce_on_plateau
+#  reduce_factor: 0.5
+#  schedule_patience: 20
+#  min_lr: 1e-5

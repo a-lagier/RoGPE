@@ -1,0 +1,14 @@
+{"epoch": 0, "time_epoch": 23.23048, "loss": 0.60624076, "lr": 0, "params": 492154, "time_iter": 1.22266, "accuracy": 0.67967, "auc": 0.65309, "ap": 0.28637}
+{"epoch": 1, "time_epoch": 16.58906, "loss": 0.49097332, "lr": 0, "params": 492154, "time_iter": 0.87311, "accuracy": 0.78027, "auc": 0.67884, "ap": 0.31904}
+{"epoch": 2, "time_epoch": 16.28769, "loss": 0.4092645, "lr": 0, "params": 492154, "time_iter": 0.85725, "accuracy": 0.85736, "auc": 0.71468, "ap": 0.34488}
+{"epoch": 3, "time_epoch": 16.48029, "loss": 0.33143456, "lr": 0, "params": 492154, "time_iter": 0.86738, "accuracy": 0.88743, "auc": 0.75291, "ap": 0.37228}
+{"epoch": 4, "time_epoch": 17.12415, "loss": 0.30724081, "lr": 0, "params": 492154, "time_iter": 0.90127, "accuracy": 0.8876, "auc": 0.77236, "ap": 0.38966}
+{"epoch": 5, "time_epoch": 18.53457, "loss": 0.28326805, "lr": 0, "params": 492154, "time_iter": 0.9755, "accuracy": 0.89095, "auc": 0.80731, "ap": 0.4221}
+{"epoch": 6, "time_epoch": 17.15406, "loss": 0.27695473, "lr": 0, "params": 492154, "time_iter": 0.90285, "accuracy": 0.89052, "auc": 0.81672, "ap": 0.43088}
+{"epoch": 7, "time_epoch": 18.59932, "loss": 0.27516247, "lr": 0, "params": 492154, "time_iter": 0.97891, "accuracy": 0.89378, "auc": 0.81888, "ap": 0.43627}
+{"epoch": 8, "time_epoch": 17.11046, "loss": 0.27363147, "lr": 0, "params": 492154, "time_iter": 0.90055, "accuracy": 0.89125, "auc": 0.81862, "ap": 0.43492}
+{"epoch": 9, "time_epoch": 16.65256, "loss": 0.27717591, "lr": 0, "params": 492154, "time_iter": 0.87645, "accuracy": 0.89176, "auc": 0.82089, "ap": 0.43863}
+{"epoch": 10, "time_epoch": 22.02063, "loss": 0.26920498, "lr": 0, "params": 492154, "time_iter": 1.15898, "accuracy": 0.89121, "auc": 0.8275, "ap": 0.44335}
+{"epoch": 11, "time_epoch": 17.6305, "loss": 0.26726536, "lr": 0, "params": 492154, "time_iter": 0.92792, "accuracy": 0.89151, "auc": 0.82535, "ap": 0.45031}
+{"epoch": 12, "time_epoch": 17.80462, "loss": 0.27470447, "lr": 0, "params": 492154, "time_iter": 0.93709, "accuracy": 0.88988, "auc": 0.83269, "ap": 0.45061}
+{"epoch": 13, "time_epoch": 17.41774, "loss": 0.27227302, "lr": 0, "params": 492154, "time_iter": 0.91672, "accuracy": 0.8903, "auc": 0.82657, "ap": 0.45022}

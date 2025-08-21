@@ -1,0 +1,6 @@
+{"epoch": 0, "time_epoch": 0.50343, "loss": 0.70249072, "lr": 0, "params": 454595, "time_iter": 0.08391, "accuracy": 0.46711, "precision": 0.0, "recall": 0.0, "f1": 0.0, "auc": 0.39802}
+{"epoch": 1, "time_epoch": 0.45451, "loss": 0.70114208, "lr": 0, "params": 454595, "time_iter": 0.07575, "accuracy": 0.46711, "precision": 0.0, "recall": 0.0, "f1": 0.0, "auc": 0.53191}
+{"epoch": 2, "time_epoch": 0.4293, "loss": 0.70387856, "lr": 0, "params": 454595, "time_iter": 0.07155, "accuracy": 0.46711, "precision": 0.0, "recall": 0.0, "f1": 0.0, "auc": 0.60581}
+{"epoch": 3, "time_epoch": 0.41807, "loss": 0.70159944, "lr": 0, "params": 454595, "time_iter": 0.06968, "accuracy": 0.48026, "precision": 1.0, "recall": 0.02469, "f1": 0.04819, "auc": 0.6298}
+{"epoch": 4, "time_epoch": 0.43302, "loss": 0.66887954, "lr": 0, "params": 454595, "time_iter": 0.07217, "accuracy": 0.50658, "precision": 0.65, "recall": 0.16049, "f1": 0.25743, "auc": 0.69657}
+{"epoch": 5, "time_epoch": 0.88827, "loss": 0.69551859, "lr": 0, "params": 454595, "time_iter": 0.14805, "accuracy": 0.53289, "precision": 0.70833, "recall": 0.20988, "f1": 0.32381, "auc": 0.72892}

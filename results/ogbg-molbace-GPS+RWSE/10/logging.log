@@ -1,0 +1,614 @@
+[*] Run ID 10: seed=10, split_index=0
+    Starting now: 2025-07-21 16:26:17.238307
+[*] Loaded dataset 'ogbg-molbace' from 'OGB':
+  Data(edge_index=[2, 111536], edge_attr=[111536, 3], x=[51577, 9], y=[1513, 1], num_nodes=51577)
+  undirected: True
+  num graphs: 1513
+  avg num_nodes/graph: 34
+  num node features: 9
+  num edge features: 3
+  num tasks: 1
+  num classes: 2
+Parsed RWSE PE kernel times / steps: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+Precomputing Positional Encoding statistics: ['RWSE'] for all graphs...
+  ...estimated to be undirected: True
+Done! Took 00:00:00.00
+GraphGymModule(
+  (model): GPSModel(
+    (encoder): FeatureEncoder(
+      (node_encoder): Concat2NodeEncoder(
+        (encoder1): AtomEncoder(
+          (atom_embedding_list): ModuleList(
+            (0): Embedding(119, 48)
+            (1): Embedding(5, 48)
+            (2-3): 2 x Embedding(12, 48)
+            (4): Embedding(10, 48)
+            (5-6): 2 x Embedding(6, 48)
+            (7-8): 2 x Embedding(2, 48)
+          )
+        )
+        (encoder2): RWSENodeEncoder(
+          (raw_norm): BatchNorm1d(16, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (pe_encoder): Linear(in_features=16, out_features=16, bias=True)
+        )
+      )
+      (edge_encoder): BondEncoder(
+        (bond_embedding_list): ModuleList(
+          (0): Embedding(5, 64)
+          (1): Embedding(6, 64)
+          (2): Embedding(2, 64)
+        )
+      )
+    )
+    (layers): Sequential(
+      (0): GPSLayer(
+        summary: dim_h=64, local_gnn_type=GINE, global_model_type=Transformer, heads=4
+        (local_model): GINEConv(nn=Sequential(
+          (0): Linear(64, 64, bias=True)
+          (1): ReLU()
+          (2): Linear(64, 64, bias=True)
+        ))
+        (self_attn): MultiheadAttention(
+          (out_proj): NonDynamicallyQuantizableLinear(in_features=64, out_features=64, bias=True)
+        )
+        (norm1_local): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (norm1_attn): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (dropout_local): Dropout(p=0.05, inplace=False)
+        (dropout_attn): Dropout(p=0.05, inplace=False)
+        (ff_linear1): Linear(in_features=64, out_features=128, bias=True)
+        (ff_linear2): Linear(in_features=128, out_features=64, bias=True)
+        (act_fn_ff): ReLU()
+        (norm2): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (ff_dropout1): Dropout(p=0.05, inplace=False)
+        (ff_dropout2): Dropout(p=0.05, inplace=False)
+      )
+      (1): GPSLayer(
+        summary: dim_h=64, local_gnn_type=GINE, global_model_type=Transformer, heads=4
+        (local_model): GINEConv(nn=Sequential(
+          (0): Linear(64, 64, bias=True)
+          (1): ReLU()
+          (2): Linear(64, 64, bias=True)
+        ))
+        (self_attn): MultiheadAttention(
+          (out_proj): NonDynamicallyQuantizableLinear(in_features=64, out_features=64, bias=True)
+        )
+        (norm1_local): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (norm1_attn): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (dropout_local): Dropout(p=0.05, inplace=False)
+        (dropout_attn): Dropout(p=0.05, inplace=False)
+        (ff_linear1): Linear(in_features=64, out_features=128, bias=True)
+        (ff_linear2): Linear(in_features=128, out_features=64, bias=True)
+        (act_fn_ff): ReLU()
+        (norm2): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (ff_dropout1): Dropout(p=0.05, inplace=False)
+        (ff_dropout2): Dropout(p=0.05, inplace=False)
+      )
+      (2): GPSLayer(
+        summary: dim_h=64, local_gnn_type=GINE, global_model_type=Transformer, heads=4
+        (local_model): GINEConv(nn=Sequential(
+          (0): Linear(64, 64, bias=True)
+          (1): ReLU()
+          (2): Linear(64, 64, bias=True)
+        ))
+        (self_attn): MultiheadAttention(
+          (out_proj): NonDynamicallyQuantizableLinear(in_features=64, out_features=64, bias=True)
+        )
+        (norm1_local): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (norm1_attn): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (dropout_local): Dropout(p=0.05, inplace=False)
+        (dropout_attn): Dropout(p=0.05, inplace=False)
+        (ff_linear1): Linear(in_features=64, out_features=128, bias=True)
+        (ff_linear2): Linear(in_features=128, out_features=64, bias=True)
+        (act_fn_ff): ReLU()
+        (norm2): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (ff_dropout1): Dropout(p=0.05, inplace=False)
+        (ff_dropout2): Dropout(p=0.05, inplace=False)
+      )
+      (3): GPSLayer(
+        summary: dim_h=64, local_gnn_type=GINE, global_model_type=Transformer, heads=4
+        (local_model): GINEConv(nn=Sequential(
+          (0): Linear(64, 64, bias=True)
+          (1): ReLU()
+          (2): Linear(64, 64, bias=True)
+        ))
+        (self_attn): MultiheadAttention(
+          (out_proj): NonDynamicallyQuantizableLinear(in_features=64, out_features=64, bias=True)
+        )
+        (norm1_local): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (norm1_attn): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (dropout_local): Dropout(p=0.05, inplace=False)
+        (dropout_attn): Dropout(p=0.05, inplace=False)
+        (ff_linear1): Linear(in_features=64, out_features=128, bias=True)
+        (ff_linear2): Linear(in_features=128, out_features=64, bias=True)
+        (act_fn_ff): ReLU()
+        (norm2): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (ff_dropout1): Dropout(p=0.05, inplace=False)
+        (ff_dropout2): Dropout(p=0.05, inplace=False)
+      )
+      (4): GPSLayer(
+        summary: dim_h=64, local_gnn_type=GINE, global_model_type=Transformer, heads=4
+        (local_model): GINEConv(nn=Sequential(
+          (0): Linear(64, 64, bias=True)
+          (1): ReLU()
+          (2): Linear(64, 64, bias=True)
+        ))
+        (self_attn): MultiheadAttention(
+          (out_proj): NonDynamicallyQuantizableLinear(in_features=64, out_features=64, bias=True)
+        )
+        (norm1_local): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (norm1_attn): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (dropout_local): Dropout(p=0.05, inplace=False)
+        (dropout_attn): Dropout(p=0.05, inplace=False)
+        (ff_linear1): Linear(in_features=64, out_features=128, bias=True)
+        (ff_linear2): Linear(in_features=128, out_features=64, bias=True)
+        (act_fn_ff): ReLU()
+        (norm2): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (ff_dropout1): Dropout(p=0.05, inplace=False)
+        (ff_dropout2): Dropout(p=0.05, inplace=False)
+      )
+      (5): GPSLayer(
+        summary: dim_h=64, local_gnn_type=GINE, global_model_type=Transformer, heads=4
+        (local_model): GINEConv(nn=Sequential(
+          (0): Linear(64, 64, bias=True)
+          (1): ReLU()
+          (2): Linear(64, 64, bias=True)
+        ))
+        (self_attn): MultiheadAttention(
+          (out_proj): NonDynamicallyQuantizableLinear(in_features=64, out_features=64, bias=True)
+        )
+        (norm1_local): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (norm1_attn): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (dropout_local): Dropout(p=0.05, inplace=False)
+        (dropout_attn): Dropout(p=0.05, inplace=False)
+        (ff_linear1): Linear(in_features=64, out_features=128, bias=True)
+        (ff_linear2): Linear(in_features=128, out_features=64, bias=True)
+        (act_fn_ff): ReLU()
+        (norm2): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (ff_dropout1): Dropout(p=0.05, inplace=False)
+        (ff_dropout2): Dropout(p=0.05, inplace=False)
+      )
+      (6): GPSLayer(
+        summary: dim_h=64, local_gnn_type=GINE, global_model_type=Transformer, heads=4
+        (local_model): GINEConv(nn=Sequential(
+          (0): Linear(64, 64, bias=True)
+          (1): ReLU()
+          (2): Linear(64, 64, bias=True)
+        ))
+        (self_attn): MultiheadAttention(
+          (out_proj): NonDynamicallyQuantizableLinear(in_features=64, out_features=64, bias=True)
+        )
+        (norm1_local): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (norm1_attn): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (dropout_local): Dropout(p=0.05, inplace=False)
+        (dropout_attn): Dropout(p=0.05, inplace=False)
+        (ff_linear1): Linear(in_features=64, out_features=128, bias=True)
+        (ff_linear2): Linear(in_features=128, out_features=64, bias=True)
+        (act_fn_ff): ReLU()
+        (norm2): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (ff_dropout1): Dropout(p=0.05, inplace=False)
+        (ff_dropout2): Dropout(p=0.05, inplace=False)
+      )
+      (7): GPSLayer(
+        summary: dim_h=64, local_gnn_type=GINE, global_model_type=Transformer, heads=4
+        (local_model): GINEConv(nn=Sequential(
+          (0): Linear(64, 64, bias=True)
+          (1): ReLU()
+          (2): Linear(64, 64, bias=True)
+        ))
+        (self_attn): MultiheadAttention(
+          (out_proj): NonDynamicallyQuantizableLinear(in_features=64, out_features=64, bias=True)
+        )
+        (norm1_local): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (norm1_attn): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (dropout_local): Dropout(p=0.05, inplace=False)
+        (dropout_attn): Dropout(p=0.05, inplace=False)
+        (ff_linear1): Linear(in_features=64, out_features=128, bias=True)
+        (ff_linear2): Linear(in_features=128, out_features=64, bias=True)
+        (act_fn_ff): ReLU()
+        (norm2): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (ff_dropout1): Dropout(p=0.05, inplace=False)
+        (ff_dropout2): Dropout(p=0.05, inplace=False)
+      )
+      (8): GPSLayer(
+        summary: dim_h=64, local_gnn_type=GINE, global_model_type=Transformer, heads=4
+        (local_model): GINEConv(nn=Sequential(
+          (0): Linear(64, 64, bias=True)
+          (1): ReLU()
+          (2): Linear(64, 64, bias=True)
+        ))
+        (self_attn): MultiheadAttention(
+          (out_proj): NonDynamicallyQuantizableLinear(in_features=64, out_features=64, bias=True)
+        )
+        (norm1_local): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (norm1_attn): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (dropout_local): Dropout(p=0.05, inplace=False)
+        (dropout_attn): Dropout(p=0.05, inplace=False)
+        (ff_linear1): Linear(in_features=64, out_features=128, bias=True)
+        (ff_linear2): Linear(in_features=128, out_features=64, bias=True)
+        (act_fn_ff): ReLU()
+        (norm2): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (ff_dropout1): Dropout(p=0.05, inplace=False)
+        (ff_dropout2): Dropout(p=0.05, inplace=False)
+      )
+      (9): GPSLayer(
+        summary: dim_h=64, local_gnn_type=GINE, global_model_type=Transformer, heads=4
+        (local_model): GINEConv(nn=Sequential(
+          (0): Linear(64, 64, bias=True)
+          (1): ReLU()
+          (2): Linear(64, 64, bias=True)
+        ))
+        (self_attn): MultiheadAttention(
+          (out_proj): NonDynamicallyQuantizableLinear(in_features=64, out_features=64, bias=True)
+        )
+        (norm1_local): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (norm1_attn): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (dropout_local): Dropout(p=0.05, inplace=False)
+        (dropout_attn): Dropout(p=0.05, inplace=False)
+        (ff_linear1): Linear(in_features=64, out_features=128, bias=True)
+        (ff_linear2): Linear(in_features=128, out_features=64, bias=True)
+        (act_fn_ff): ReLU()
+        (norm2): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (ff_dropout1): Dropout(p=0.05, inplace=False)
+        (ff_dropout2): Dropout(p=0.05, inplace=False)
+      )
+    )
+    (post_mp): SANGraphHead(
+      (FC_layers): ModuleList(
+        (0): Linear(in_features=64, out_features=32, bias=True)
+        (1): Linear(in_features=32, out_features=16, bias=True)
+        (2): Linear(in_features=16, out_features=1, bias=True)
+      )
+      (activation): ReLU()
+    )
+  )
+)
+accelerator: cpu
+benchmark: False
+bn:
+  eps: 1e-05
+  mom: 0.1
+cfg_dest: config.yaml
+custom_metrics: []
+dataset:
+  cache_load: False
+  cache_save: False
+  dir: ./datasets/
+  edge_dim: 128
+  edge_encoder: True
+  edge_encoder_bn: False
+  edge_encoder_name: Bond
+  edge_encoder_num_types: 0
+  edge_message_ratio: 0.8
+  edge_negative_sampling_ratio: 1.0
+  edge_train_mode: all
+  encoder: True
+  encoder_bn: True
+  encoder_dim: 128
+  encoder_name: db
+  format: OGB
+  infer_link_label: None
+  label_column: none
+  label_table: none
+  location: local
+  name: ogbg-molbace
+  node_encoder: True
+  node_encoder_bn: False
+  node_encoder_name: Atom+RWSE
+  node_encoder_num_types: 0
+  remove_feature: False
+  resample_disjoint: False
+  resample_negative: False
+  shuffle_split: True
+  slic_compactness: 10
+  split: [0.8, 0.1, 0.1]
+  split_dir: ./splits
+  split_index: 0
+  split_mode: standard
+  task: graph
+  task_type: classification
+  to_undirected: False
+  transductive: False
+  transform: none
+  tu_simple: True
+devices: 1
+example_arg: example
+example_group:
+  example_arg: example
+gnn:
+  act: relu
+  agg: mean
+  att_final_linear: False
+  att_final_linear_bn: False
+  att_heads: 1
+  batchnorm: True
+  clear_feature: True
+  dim_edge: 64
+  dim_inner: 64
+  dropout: 0.0
+  head: san_graph
+  keep_edge: 0.5
+  l2norm: True
+  layer_type: generalconv
+  layers_mp: 2
+  layers_post_mp: 3
+  layers_pre_mp: 0
+  msg_direction: single
+  normalize_adj: False
+  residual: False
+  self_msg: concat
+  skip_every: 1
+  stage_type: stack
+gpu_mem: False
+graphormer:
+  attention_dropout: 0.0
+  dropout: 0.0
+  embed_dim: 80
+  input_dropout: 0.0
+  mlp_dropout: 0.0
+  num_heads: 4
+  num_layers: 6
+  use_graph_token: True
+gt:
+  attn_dropout: 0.5
+  attn_scale: sparse
+  batch_norm: True
+  bigbird:
+    add_cross_attention: False
+    attention_type: block_sparse
+    block_size: 3
+    chunk_size_feed_forward: 0
+    hidden_act: relu
+    is_decoder: False
+    layer_norm_eps: 1e-06
+    max_position_embeddings: 128
+    num_random_blocks: 3
+    use_bias: False
+  dim_hidden: 64
+  dropout: 0.05
+  full_graph: True
+  gamma: 1e-05
+  layer_norm: False
+  layer_type: GINE+Transformer
+  layers: 10
+  n_heads: 4
+  pna_degrees: []
+  residual: True
+max_degree: 1
+mem:
+  inplace: False
+metric_agg: argmax
+metric_best: auc
+model:
+  edge_decoding: dot
+  graph_pooling: mean
+  loss_fun: cross_entropy
+  match_upper: True
+  size_average: mean
+  thresh: 0.5
+  type: GPSModel
+name_tag: 
+num_threads: 6
+num_workers: 0
+optim:
+  base_lr: 0.0001
+  batch_accumulation: 1
+  clip_grad_norm: True
+  clip_grad_norm_value: 1.0
+  lr_decay: 0.1
+  max_epoch: 100
+  min_lr: 0.0
+  momentum: 0.9
+  num_warmup_epochs: 5
+  optimizer: adamW
+  reduce_factor: 0.1
+  schedule_patience: 10
+  scheduler: cosine_with_warmup
+  steps: [30, 60, 90]
+  weight_decay: 1e-05
+out_dir: results/ogbg-molbace-GPS+RWSE
+posenc_ElstaticSE:
+  dim_pe: 16
+  enable: False
+  kernel:
+    times: []
+    times_func: range(10)
+  layers: 3
+  model: none
+  n_heads: 4
+  pass_as_var: False
+  post_layers: 0
+  raw_norm_type: none
+posenc_EquivStableLapPE:
+  eigen:
+    eigvec_norm: L2
+    laplacian_norm: sym
+    max_freqs: 10
+  enable: False
+  raw_norm_type: none
+posenc_GraphormerBias:
+  dim_pe: 0
+  enable: False
+  node_degrees_only: False
+  num_in_degrees: None
+  num_out_degrees: None
+  num_spatial_types: None
+posenc_HKdiagSE:
+  dim_pe: 16
+  enable: False
+  kernel:
+    times: []
+    times_func: 
+  layers: 3
+  model: none
+  n_heads: 4
+  pass_as_var: False
+  post_layers: 0
+  raw_norm_type: none
+posenc_LapPE:
+  dim_pe: 16
+  eigen:
+    eigvec_norm: L2
+    laplacian_norm: sym
+    max_freqs: 10
+  enable: False
+  layers: 3
+  model: none
+  n_heads: 4
+  pass_as_var: False
+  post_layers: 0
+  raw_norm_type: none
+posenc_RWSE:
+  dim_pe: 16
+  enable: True
+  kernel:
+    times: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+    times_func: range(1,17)
+  layers: 3
+  model: Linear
+  n_heads: 4
+  pass_as_var: False
+  post_layers: 0
+  raw_norm_type: BatchNorm
+posenc_RoGPE:
+  angle_factor: 1.0
+  coeffs:
+    eigvec_norm: L2
+    func_name: eigen
+    k_hop: 10
+    laplacian_norm: sym
+    max_freqs: 10
+    n_coeffs: 10
+  dim_pe: 0
+  enable: False
+  gamma:
+    gamma_aggregation: sum
+    gamma_range: 5
+    gamma_weight: laplacian
+  layers: 3
+  model: none
+  n_heads: 4
+  non_overlapping_rotation: False
+  original_pe_dim: 0
+  pass_as_var: False
+  phis:
+    angle_model: MultiMLP
+    dropout: 0.1
+    n_phis: 5
+    phis_activation: relu
+    phis_aggregate: mean
+    phis_hidden_dim: 16
+    phis_layers: 4
+  post_layers: 0
+  raw_norm_type: none
+  use_bn: True
+posenc_SignNet:
+  dim_pe: 16
+  eigen:
+    eigvec_norm: L2
+    laplacian_norm: sym
+    max_freqs: 10
+  enable: False
+  layers: 3
+  model: none
+  n_heads: 4
+  pass_as_var: False
+  phi_hidden_dim: 64
+  phi_out_dim: 4
+  post_layers: 0
+  raw_norm_type: none
+pretrained:
+  dir: 
+  freeze_main: False
+  reset_prediction_head: True
+print: both
+round: 5
+run_dir: results/ogbg-molbace-GPS+RWSE/10
+run_id: 10
+run_multiple_splits: []
+seed: 10
+share:
+  dim_in: 9
+  dim_out: 2
+  num_splits: 3
+tensorboard_agg: True
+tensorboard_each_run: False
+train:
+  auto_resume: False
+  batch_size: 32
+  ckpt_best: False
+  ckpt_clean: True
+  ckpt_period: 100
+  enable_ckpt: True
+  epoch_resume: -1
+  eval_period: 1
+  iter_per_epoch: 32
+  mode: custom
+  neighbor_sizes: [20, 15, 10, 5]
+  node_per_graph: 32
+  radius: extend
+  sample_node: False
+  sampler: full_batch
+  skip_train_eval: False
+  walk_length: 4
+val:
+  node_per_graph: 32
+  radius: extend
+  sample_node: False
+  sampler: full_batch
+view_emb: False
+wandb:
+  entity: gtransformers
+  name: 
+  project: molbace
+  use: False
+Num parameters: 431313
+Start from epoch 0
+train: {'epoch': 0, 'time_epoch': 5.80051, 'eta': 574.25039, 'eta_hours': 0.15951, 'loss': 0.69737946, 'lr': 0.0, 'params': 431313, 'time_iter': 0.15264, 'accuracy': 0.41983, 'precision': 0.39368, 'recall': 0.85625, 'f1': 0.53937, 'auc': 0.3766}
+...computing epoch stats took: 0.01s
+val: {'epoch': 0, 'time_epoch': 0.17304, 'loss': 0.68666755, 'lr': 0, 'params': 431313, 'time_iter': 0.03461, 'accuracy': 0.84768, 'precision': 0.86395, 'recall': 0.97692, 'f1': 0.91697, 'auc': 0.46923}
+...computing epoch stats took: 0.01s
+test: {'epoch': 0, 'time_epoch': 0.19557, 'loss': 0.69282279, 'lr': 0, 'params': 431313, 'time_iter': 0.03911, 'accuracy': 0.57895, 'precision': 0.56115, 'recall': 0.96296, 'f1': 0.70909, 'auc': 0.46914}
+...computing epoch stats took: 0.00s
+> Epoch 0: took 6.2s (avg 6.2s) | Best so far: epoch 0	train_loss: 0.6974 train_auc: 0.3766	val_loss: 0.6867 val_auc: 0.4692	test_loss: 0.6928 test_auc: 0.4691
+-----------------------------------------------------------
+train: {'epoch': 1, 'time_epoch': 5.71189, 'eta': 564.10735, 'eta_hours': 0.1567, 'loss': 0.69437206, 'lr': 2e-05, 'params': 431313, 'time_iter': 0.15031, 'accuracy': 0.48512, 'precision': 0.42047, 'recall': 0.7875, 'f1': 0.54822, 'auc': 0.51522}
+...computing epoch stats took: 0.01s
+val: {'epoch': 1, 'time_epoch': 0.16156, 'loss': 0.69294807, 'lr': 0, 'params': 431313, 'time_iter': 0.03231, 'accuracy': 0.57616, 'precision': 0.90244, 'recall': 0.56923, 'f1': 0.69811, 'auc': 0.6044}
+...computing epoch stats took: 0.01s
+test: {'epoch': 1, 'time_epoch': 0.18639, 'loss': 0.69173157, 'lr': 0, 'params': 431313, 'time_iter': 0.03728, 'accuracy': 0.57237, 'precision': 0.62903, 'recall': 0.48148, 'f1': 0.54545, 'auc': 0.60476}
+...computing epoch stats took: 0.00s
+> Epoch 1: took 6.1s (avg 6.1s) | Best so far: epoch 1	train_loss: 0.6944 train_auc: 0.5152	val_loss: 0.6929 val_auc: 0.6044	test_loss: 0.6917 test_auc: 0.6048
+-----------------------------------------------------------
+train: {'epoch': 2, 'time_epoch': 5.50472, 'eta': 550.22004, 'eta_hours': 0.15284, 'loss': 0.68763748, 'lr': 4e-05, 'params': 431313, 'time_iter': 0.14486, 'accuracy': 0.65041, 'precision': 0.55172, 'recall': 0.63333, 'f1': 0.58972, 'auc': 0.68734}
+...computing epoch stats took: 0.01s
+val: {'epoch': 2, 'time_epoch': 0.16062, 'loss': 0.70120653, 'lr': 0, 'params': 431313, 'time_iter': 0.03212, 'accuracy': 0.35762, 'precision': 0.92308, 'recall': 0.27692, 'f1': 0.42604, 'auc': 0.68462}
+...computing epoch stats took: 0.01s
+test: {'epoch': 2, 'time_epoch': 0.1923, 'loss': 0.69085057, 'lr': 0, 'params': 431313, 'time_iter': 0.03846, 'accuracy': 0.51974, 'precision': 0.64286, 'recall': 0.22222, 'f1': 0.33028, 'auc': 0.61746}
+...computing epoch stats took: 0.00s
+> Epoch 2: took 5.9s (avg 6.1s) | Best so far: epoch 2	train_loss: 0.6876 train_auc: 0.6873	val_loss: 0.7012 val_auc: 0.6846	test_loss: 0.6909 test_auc: 0.6175
+-----------------------------------------------------------
+train: {'epoch': 3, 'time_epoch': 5.70397, 'eta': 545.30606, 'eta_hours': 0.15147, 'loss': 0.67571131, 'lr': 6e-05, 'params': 431313, 'time_iter': 0.1501, 'accuracy': 0.69669, 'precision': 0.62309, 'recall': 0.59583, 'f1': 0.60916, 'auc': 0.74862}
+val: {'epoch': 3, 'time_epoch': 0.16918, 'loss': 0.7203014, 'lr': 0, 'params': 431313, 'time_iter': 0.03384, 'accuracy': 0.29801, 'precision': 0.875, 'recall': 0.21538, 'f1': 0.34568, 'auc': 0.65348}
+test: {'epoch': 3, 'time_epoch': 0.19704, 'loss': 0.69226569, 'lr': 0, 'params': 431313, 'time_iter': 0.03941, 'accuracy': 0.5, 'precision': 0.63158, 'recall': 0.14815, 'f1': 0.24, 'auc': 0.62076}
+> Epoch 3: took 6.1s (avg 6.1s) | Best so far: epoch 2	train_loss: 0.6876 train_auc: 0.6873	val_loss: 0.7012 val_auc: 0.6846	test_loss: 0.6909 test_auc: 0.6175
+-----------------------------------------------------------
+train: {'epoch': 4, 'time_epoch': 5.59867, 'eta': 538.07545, 'eta_hours': 0.14947, 'loss': 0.65524055, 'lr': 8e-05, 'params': 431313, 'time_iter': 0.14733, 'accuracy': 0.70248, 'precision': 0.64151, 'recall': 0.56667, 'f1': 0.60177, 'auc': 0.73974}
+val: {'epoch': 4, 'time_epoch': 0.16736, 'loss': 0.76119134, 'lr': 0, 'params': 431313, 'time_iter': 0.03347, 'accuracy': 0.28477, 'precision': 1.0, 'recall': 0.16923, 'f1': 0.28947, 'auc': 0.65201}
+test: {'epoch': 4, 'time_epoch': 0.20744, 'loss': 0.68694312, 'lr': 0, 'params': 431313, 'time_iter': 0.04149, 'accuracy': 0.5, 'precision': 0.66667, 'recall': 0.12346, 'f1': 0.20833, 'auc': 0.65971}
+> Epoch 4: took 6.0s (avg 6.0s) | Best so far: epoch 2	train_loss: 0.6876 train_auc: 0.6873	val_loss: 0.7012 val_auc: 0.6846	test_loss: 0.6909 test_auc: 0.6175
+-----------------------------------------------------------
+train: {'epoch': 5, 'time_epoch': 5.6773, 'eta': 532.62069, 'eta_hours': 0.14795, 'loss': 0.61958684, 'lr': 0.0001, 'params': 431313, 'time_iter': 0.1494, 'accuracy': 0.71322, 'precision': 0.65574, 'recall': 0.58333, 'f1': 0.61742, 'auc': 0.76636}
+val: {'epoch': 5, 'time_epoch': 0.19061, 'loss': 0.75186867, 'lr': 0, 'params': 431313, 'time_iter': 0.03812, 'accuracy': 0.37086, 'precision': 0.92683, 'recall': 0.29231, 'f1': 0.44444, 'auc': 0.67106}
+test: {'epoch': 5, 'time_epoch': 0.21265, 'loss': 0.66954933, 'lr': 0, 'params': 431313, 'time_iter': 0.04253, 'accuracy': 0.55263, 'precision': 0.72414, 'recall': 0.25926, 'f1': 0.38182, 'auc': 0.67832}
+> Epoch 5: took 6.1s (avg 6.1s) | Best so far: epoch 2	train_loss: 0.6876 train_auc: 0.6873	val_loss: 0.7012 val_auc: 0.6846	test_loss: 0.6909 test_auc: 0.6175
+-----------------------------------------------------------
+train: {'epoch': 6, 'time_epoch': 5.71552, 'eta': 527.61003, 'eta_hours': 0.14656, 'loss': 0.57803177, 'lr': 9.997e-05, 'params': 431313, 'time_iter': 0.15041, 'accuracy': 0.74463, 'precision': 0.69042, 'recall': 0.64583, 'f1': 0.66738, 'auc': 0.80621}
+val: {'epoch': 6, 'time_epoch': 0.17136, 'loss': 0.80237559, 'lr': 0, 'params': 431313, 'time_iter': 0.03427, 'accuracy': 0.38411, 'precision': 0.93023, 'recall': 0.30769, 'f1': 0.46243, 'auc': 0.65751}
+test: {'epoch': 6, 'time_epoch': 0.21332, 'loss': 0.66801557, 'lr': 0, 'params': 431313, 'time_iter': 0.04266, 'accuracy': 0.51974, 'precision': 0.63333, 'recall': 0.23457, 'f1': 0.34234, 'auc': 0.71414}
+> Epoch 6: took 6.1s (avg 6.1s) | Best so far: epoch 2	train_loss: 0.6876 train_auc: 0.6873	val_loss: 0.7012 val_auc: 0.6846	test_loss: 0.6909 test_auc: 0.6175
+-----------------------------------------------------------
+train: {'epoch': 7, 'time_epoch': 5.77, 'eta': 523.04971, 'eta_hours': 0.14529, 'loss': 0.53042495, 'lr': 9.989e-05, 'params': 431313, 'time_iter': 0.15184, 'accuracy': 0.77521, 'precision': 0.71757, 'recall': 0.71458, 'f1': 0.71608, 'auc': 0.83769}
+val: {'epoch': 7, 'time_epoch': 0.17723, 'loss': 0.72993976, 'lr': 0, 'params': 431313, 'time_iter': 0.03545, 'accuracy': 0.53642, 'precision': 0.91667, 'recall': 0.50769, 'f1': 0.65347, 'auc': 0.67912}
+test: {'epoch': 7, 'time_epoch': 0.21334, 'loss': 0.62860147, 'lr': 0, 'params': 431313, 'time_iter': 0.04267, 'accuracy': 0.59211, 'precision': 0.70213, 'recall': 0.40741, 'f1': 0.51562, 'auc': 0.751}
+> Epoch 7: took 6.2s (avg 6.1s) | Best so far: epoch 2	train_loss: 0.6876 train_auc: 0.6873	val_loss: 0.7012 val_auc: 0.6846	test_loss: 0.6909 test_auc: 0.6175
+-----------------------------------------------------------
